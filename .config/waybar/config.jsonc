@@ -1,0 +1,157 @@
+// ~/.config/waybar/config.jsonc
+{
+  "layer": "top",
+  "position": "left",      // vertical bar: left = top, center = middle, right = bottom
+  "width": 52,
+  "spacing": 8,            // gap between islands
+  "margin": "8 0 8 8",
+
+  "modules-left": ["niri/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "tray",
+    "group/island-connect",
+    "group/island-stats",
+    "custom/power"
+  ],
+
+  // ---------- groups (islands) ----------
+  "group/island-connect": {
+    "orientation": "inherit",
+    "modules": ["niri/language", "network", "custom/vpn", "bluetooth", "pulseaudio"]
+  },
+  "group/island-stats": {
+    "orientation": "inherit",
+    "modules": ["cpu", "memory", "temperature"]
+  },
+
+  // ---------- TOP ----------
+  // Dots; the active workspace stretches into a gradient pill (see style.css)
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": { "active": "", "default": "", "empty": "" }
+  },
+
+  // ---------- MIDDLE ----------
+  // Click toggles between time and date
+  "clock": {
+    "format": "{:%H\n%M}",
+    "format-alt": "{:%d\n%m}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<span color='#f7768e'><b>{}</b></span>"
+      }
+    }
+  },
+
+  // ---------- BOTTOM ----------
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8
+  },
+
+  "niri/language": {
+    "align": 0.5,
+    "justify": "center",
+    "format": "{short}",
+    "format-English (US)": "US",
+    "format-Ukrainian": "UA",
+    "tooltip-format": "{long}",
+    "on-click": "niri msg action switch-layout next"
+  },
+
+  // Pin the interface so tun0 isn't picked when VPN takes the default route.
+  // Examples: "enp3s0", "wlan0", or wildcard "en*"
+  "network": {
+    "align": 0.5,
+    "justify": "center",
+    "interface": "en*",
+    "format-ethernet": "󰈀",
+    "format-wifi": "󰤨",
+    "format-linked": "󰈀",
+    "format-disconnected": "󰖪",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}\n↑ {bandwidthUpBytes}  ↓ {bandwidthDownBytes}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}\n↑ {bandwidthUpBytes}  ↓ {bandwidthDownBytes}",
+    "tooltip-format-disconnected": "Disconnected"
+  },
+
+  "custom/vpn": {
+    "align": 0.5,
+    "justify": "center",
+    "exec": "~/.config/waybar/scripts/openvpn.sh",
+    "return-type": "json",
+    "interval": 5,
+    "format": "{icon}",
+    "format-icons": {
+      "connected": "󰌾",
+      "disconnected": "󰌿"
+    }
+  },
+
+  "bluetooth": {
+    "align": 0.5,
+    "justify": "center",
+    "format": "󰂯",
+    "format-on": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_battery_percentage}%",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_battery_percentage}%",
+    "on-click": "foot --app-id=waybar-popup -e bluetui"
+  },
+
+  "pulseaudio": {
+    "align": 0.5,
+    "justify": "center",
+    "format": "<span size='14pt'>{icon}</span>\n{volume}%",
+    "format-muted": "<span size='14pt'>󰝟</span>\nmute",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "tooltip-format": "{desc}\n{volume}%",
+    "scroll-step": 5,
+    "on-click": "foot --app-id=waybar-popup -e pulsemixer",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+
+  "cpu": {
+    "align": 0.5,
+    "justify": "center",
+    "interval": 2,
+    "format": "<span size='14pt'>󰻠</span>\n{usage}%",
+    "tooltip-format": "CPU {usage}%",
+    "states": { "warning": 70, "critical": 90 }
+  },
+
+  "memory": {
+    "align": 0.5,
+    "justify": "center",
+    "interval": 5,
+    "format": "<span size='14pt'>󰍛</span>\n{percentage}%",
+    "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB",
+    "states": { "warning": 75, "critical": 90 }
+  },
+
+  // Find your sensor:  for f in /sys/class/hwmon/hwmon*/name; do echo "$f: $(cat $f)"; done
+  // Intel -> coretemp, AMD -> k10temp.
+  "temperature": {
+    "align": 0.5,
+    "justify": "center",
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 85,
+    "format": "<span size='14pt'>󰔏</span>\n{temperatureC}°",
+    "format-critical": "<span size='14pt'>󰔏</span>\n{temperatureC}°"
+  },
+
+  "custom/power": {
+    "align": 0.5,
+    "justify": "center",
+    "format": "󰐥",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/powermenu.sh"
+  }
+}

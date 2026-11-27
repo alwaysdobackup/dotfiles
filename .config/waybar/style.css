@@ -1,0 +1,200 @@
+/* ~/.config/waybar/style.css
+   Tokyo Night · glass islands (v2) */
+
+@define-color bg        #1a1b26;
+@define-color surface   #24283b;
+@define-color overlay   #414868;
+@define-color text      #c0caf5;
+@define-color subtext   #8089b3;
+
+@define-color blue      #7aa2f7;
+@define-color cyan      #7dcfff;
+@define-color green     #9ece6a;
+@define-color yellow    #e0af68;
+@define-color orange    #ff9e64;
+@define-color red       #f7768e;
+@define-color purple    #bb9af7;
+
+* {
+  font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+/* ───────── Islands (all share the same look and width) ───────── */
+#workspaces,
+#clock,
+#tray,
+#island-connect,
+#island-stats,
+#custom-power {
+  background: alpha(@bg, 0.90);
+  border: 1px solid alpha(@blue, 0.25);
+  border-radius: 16px;
+  margin: 0 3px;
+  min-width: 40px;
+}
+
+/* ───────── Top: workspaces ───────── */
+#workspaces {
+  padding: 8px 0;
+}
+
+#workspaces button {
+  padding: 0;
+  margin: 5px 17px;
+  min-width: 12px;
+  min-height: 12px;
+  border-radius: 99px;
+  background: alpha(@subtext, 0.55);
+  transition: all 250ms ease;
+}
+#workspaces button.empty  { background: alpha(@subtext, 0.28); }
+#workspaces button:hover  { background: @text; }
+#workspaces button.active {
+  min-height: 30px;
+  background: linear-gradient(180deg, @blue, @purple);
+}
+#workspaces button.urgent {
+  background: @red;
+  animation: blink 1s ease-in-out infinite;
+}
+
+/* ───────── Middle: clock ───────── */
+#clock {
+  padding: 12px 0;
+  color: @purple;
+  font-size: 16px;
+  font-weight: 800;
+  transition: all 200ms ease;
+}
+#clock:hover {
+  background: alpha(@surface, 0.98);
+  border-color: alpha(@purple, 0.6);
+}
+
+/* ───────── Bottom ───────── */
+#tray {
+  padding: 8px 0;
+}
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+#island-connect,
+#island-stats {
+  padding: 5px 0;
+}
+
+#language {
+  color: @text;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* modules inside grouped islands */
+#language,
+#network,
+#custom-vpn,
+#bluetooth,
+#pulseaudio,
+#cpu,
+#memory,
+#temperature {
+  padding: 8px 0;
+  margin: 1px 5px;
+  border-radius: 11px;
+  background: transparent;
+  transition: all 200ms ease;
+}
+
+#language:hover,
+#network:hover,
+#custom-vpn:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover {
+  background: alpha(@surface, 1.0);
+}
+
+/* icon-only modules get big icons */
+#network,
+#custom-vpn,
+#bluetooth {
+  font-size: 19px;
+}
+
+#custom-vpn { padding-left: 12px; }
+
+/* connectivity */
+#network.ethernet,
+#network.wifi,
+#network.linked          { color: @green; }
+#network.disconnected    { color: @red; }
+
+#custom-vpn.connected    { color: @green; }
+#custom-vpn.disconnected { color: @subtext; }
+
+#bluetooth               { color: @blue; }
+#bluetooth.connected     { color: @cyan; }
+#bluetooth.off,
+#bluetooth.disabled      { color: @subtext; }
+
+#pulseaudio              { color: @yellow; }
+#pulseaudio.muted        { color: @subtext; }
+
+/* stats */
+#cpu                     { color: @cyan; }
+#memory                  { color: @purple; }
+#temperature             { color: @orange; }
+
+#cpu.warning,
+#memory.warning          { color: @yellow; }
+
+#cpu.critical,
+#memory.critical,
+#temperature.critical {
+  color: @red;
+  animation: blink 1s ease-in-out infinite;
+}
+
+/* power */
+#custom-power {
+  padding: 11px 0;
+  color: @red;
+  font-size: 19px;
+  transition: all 200ms ease;
+}
+#custom-power:hover {
+  background: linear-gradient(180deg, @red, @orange);
+  color: @bg;
+  border-color: transparent;
+}
+
+/* ───────── Tooltip ───────── */
+tooltip {
+  background: alpha(@bg, 0.96);
+  color: @text;
+  border: 1px solid alpha(@blue, 0.4);
+  border-radius: 10px;
+}
+tooltip label {
+  color: @text;
+  font-size: 13px;
+  padding: 2px 4px;
+}
+
+@keyframes blink {
+  50% { opacity: 0.45; }
+}

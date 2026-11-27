@@ -1,0 +1,155 @@
+/*
+ * Tokyo Night theme for rofi
+ * Install: ~/.config/rofi/tokyonight.rasi
+ * Use:     rofi -show drun -theme tokyonight
+ * Or set:  @theme "tokyonight"  in ~/.config/rofi/config.rasi
+ */
+
+* {
+    bg:         #1a1b26;
+    bg-alt:     #16161e;
+    bg-sel:     #292e42;
+    fg:         #c0caf5;
+    fg-dim:     #a9b1d6;
+    comment:    #565f89;
+    border:     #414868;
+    blue:       #7aa2f7;
+    cyan:       #7dcfff;
+    magenta:    #bb9af7;
+    green:      #9ece6a;
+    orange:     #ff9e64;
+    red:        #f7768e;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "JetBrainsMono Nerd Font 12";
+}
+
+configuration {
+    modi:             "drun,run,window";
+    show-icons:       true;
+    display-drun:     " Apps";
+    display-run:      " Run";
+    display-window:   " Windows";
+    drun-display-format: "{name}";
+}
+
+window {
+    width:            600px;
+    background-color: @bg;
+    border:           2px solid;
+    border-color:     @blue;
+    border-radius:    12px;
+}
+
+mainbox {
+    padding:  12px;
+    spacing:  10px;
+    children: [ inputbar, listview, mode-switcher ];
+}
+
+inputbar {
+    padding:          10px 14px;
+    spacing:          10px;
+    background-color: @bg-alt;
+    border:           1px solid;
+    border-color:     @border;
+    border-radius:    8px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @magenta;
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @comment;
+    text-color:        @fg;
+    cursor:            text;
+}
+
+listview {
+    lines:        8;
+    columns:      1;
+    scrollbar:    false;
+    fixed-height: true;
+    spacing:      4px;
+}
+
+element {
+    padding:       8px 12px;
+    spacing:       10px;
+    border-radius: 8px;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg-dim;
+}
+
+element selected.normal {
+    background-color: @bg-sel;
+    text-color:       @blue;
+}
+
+element normal.urgent,
+element alternate.urgent {
+    text-color: @red;
+}
+
+element normal.active,
+element alternate.active {
+    text-color: @green;
+}
+
+element selected.urgent {
+    background-color: @bg-sel;
+    text-color:       @red;
+}
+
+element selected.active {
+    background-color: @bg-sel;
+    text-color:       @green;
+}
+
+element-icon {
+    size:             1.4em;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+mode-switcher {
+    spacing:          8px;
+    background-color: transparent;
+}
+
+button {
+    padding:          8px;
+    border-radius:    8px;
+    background-color: @bg-alt;
+    text-color:       @comment;
+    horizontal-align: 0.5;
+    cursor:           pointer;
+}
+
+button selected {
+    background-color: @bg-sel;
+    text-color:       @cyan;
+}
+
+message {
+    padding:          8px;
+    background-color: @bg-alt;
+    border-radius:    8px;
+}
+
+textbox {
+    text-color: @orange;
+}
